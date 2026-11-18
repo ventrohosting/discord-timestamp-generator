@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord Timestamp Generator – kostenlos, im Browser</title>
+<meta name="description" content="Discord Timestamp erstellen: Datum und Uhrzeit wählen, alle 7 Formate mit Vorschau kopieren. Jedes Mitglied sieht die Zeit in seiner Zeitzone. Kostenlos.">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://ventrohosting.com/tools/discord-timestamp-generator">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0B0F17;color:#e9eef7;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 12px}
+.lead{color:#c7d0e0;max-width:760px;margin:0 0 28px}
+a{color:#19d3b6}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.vhp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.vhp-btn--primary{background:#19d3b6;border-color:#19d3b6;color:#06231f}
+.vhp-eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#19d3b6}
+footer{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20px;color:#aab4c8;font-size:15px}
+.vhp-eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 12.5px Inter, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(0, 217, 255); }
+.vhp-eyebrow::before { content: ""; width: 22px; height: 2px; background: rgb(0, 217, 255); display: block; }
+.vhp-btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 16px Inter, sans-serif; padding: 15px 26px; border-radius: 14px; transition: transform 0.2s, filter 0.2s, border-color 0.2s, background 0.2s; }
+.vhp .vhp-btn--primary { background: linear-gradient(135deg, rgb(0, 217, 255), rgb(95, 233, 255)); color: rgb(4, 20, 26); box-shadow: rgba(0, 217, 255, 0.7) 0px 14px 40px -14px; }
+.vhp .vhp-btn--primary:hover { filter: brightness(1.1); transform: translateY(-2px); color: rgb(4, 20, 26); }
+.vhp .vhp-btn--ghost { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.16); color: rgb(245, 247, 251); }
+.vhp .vhp-btn--ghost:hover { border-color: rgb(0, 217, 255); background: rgba(255, 255, 255, 0.1); color: rgb(245, 247, 251); }
+.vhp .vhp-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+:root { --vx-bg: #0B0F17; --vx-bg-2: #0B0F17; --vx-surface: #121A27; --vx-surface-2: #151F2E; --vx-line: rgba(255, 255, 255, .10); --vx-line-strong: rgba(255, 255, 255, .18); --vx-text: #eaeefb; --vx-muted: #a9b3d0; --vx-faint: #7f8aac; --vx-teal: #00D9FF; --vx-teal-2: #5fe9ff; --vx-violet: #8054FF; --vx-violet-2: #a78bff; --vx-warn: #ffd34d; --vx-grad: linear-gradient(135deg, #00D9FF 0%, #8054FF 100%); --vx-radius: 16px; --vx-radius-sm: 10px; --vx-shadow: 0 18px 50px rgba(0, 0, 0, .45); --vx-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; --vx-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; --vx-header-h: 68px; --bg-body: var(--vx-bg); --bg-card: var(--vx-surface); --bg-card-hover: var(--vx-surface-2); --text-main: var(--vx-text); --text-muted: var(--vx-muted); --primary-color: var(--vx-teal); --primary-hover: var(--vx-teal-2); --secondary-color: var(--vx-violet); --border-color: var(--vx-line); }
+.vht-card { border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px; padding: 22px; background: rgba(255, 255, 255, 0.04); }
+.vht-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: start; }
+.vht-field { display: grid; gap: 6px; margin-bottom: 16px; }
+.vht-field > label, .vht-field > span.vht-l { font-weight: 700; font-size: 15px; }
+.vht-field small { color: rgb(170, 180, 200); font-size: 13.5px; line-height: 1.45; }
+.vht-field input[type="text"], .vht-field input[type="number"], .vht-field select, .vht-out textarea { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(8, 12, 24, 0.7); color: rgb(255, 255, 255); font: inherit; min-height: 44px; }
+.vht-field input[type="range"] { width: 100%; min-height: 44px; }
+.vht-field input:focus-visible, .vht-field select:focus-visible, .vht-out textarea:focus-visible, .vht-btn:focus-visible { outline: rgb(25, 211, 182) solid 2px; outline-offset: 2px; }
+.vht-out textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.5; min-height: 340px; resize: vertical; }
+.vht-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.vht-note { color: rgb(170, 180, 200); font-size: 14px; line-height: 1.55; }
+.dc-note { border: 1px solid rgba(25, 211, 182, 0.35); background: rgba(25, 211, 182, 0.07); border-radius: 14px; padding: 14px 18px; color: rgb(213, 222, 238); font-size: 15px; line-height: 1.55; margin: 0px 0px 20px; }
+.dc-tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+.dc-tbl th, .dc-tbl td { padding: 10px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); text-align: left; vertical-align: middle; }
+.dc-tbl code { font-size: 14px; overflow-wrap: anywhere; background: rgba(8, 12, 24, 0.7); padding: 3px 7px; border-radius: 6px; }
+.dc-fmt { display: grid; grid-template-columns: minmax(0px, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.dc-fmt:last-child { border-bottom: 0px; }
+.dc-fmt-h { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.dc-fmt-p { grid-column: 1; color: rgb(199, 208, 224); font-size: 15px; }
+.dc-fmt .dc-copy { grid-area: 1 / 2 / 3; }
+.dc-copy { min-height: 44px; min-width: 44px; white-space: nowrap; }
+.dc-wrap { overflow-x: auto; }
+.dc-unix { font: 700 clamp(26px, 5vw, 38px) / 1.1 ui-monospace, Menlo, Consolas, monospace; margin: 6px 0px 10px; overflow-wrap: anywhere; }
+.dc-msg-line { min-height: 1.5em; color: rgb(255, 212, 138); font-size: 14.5px; line-height: 1.5; margin: 0px 0px 12px; }
+.dc-bad { color: rgb(255, 180, 168) !important; }
+.dc-errors { margin: 0px 0px 14px; padding: 12px 14px 12px 30px; border: 1px solid rgba(255, 180, 168, 0.5); border-radius: 12px; color: rgb(255, 180, 168); font-size: 14.5px; line-height: 1.55; background: rgba(255, 100, 80, 0.06); }
+.dc-cnt { font-weight: 500; color: rgb(170, 180, 200); font-size: 13px; margin-left: 6px; }
+.dc-lab { font-weight: 600; font-size: 14px; margin: 8px 0px 4px; display: block; }
+.dc-field { border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 12px; margin: 0px 0px 12px; display: grid; gap: 4px; background: rgba(8, 12, 24, 0.35); }
+.dc-field input[type="text"], .dc-field textarea, .dc-form input[type="text"], .dc-form input[type="url"], .dc-form input[type="datetime-local"], .dc-form textarea, .dc-form select, #ts-dt, #ts-zone { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(8, 12, 24, 0.7); color: rgb(255, 255, 255); font: inherit; min-height: 44px; }
+.dc-field input:focus-visible, .dc-field textarea:focus-visible, .dc-form input:focus-visible, .dc-form textarea:focus-visible, .dc-form select:focus-visible, .dc-form button:focus-visible, .dc-copy:focus-visible, #ts-dt:focus-visible, #ts-zone:focus-visible { outline: rgb(25, 211, 182) solid 2px; outline-offset: 2px; }
+.dc-field-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.dc-form input[type="color"] { width: 56px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px; background: transparent; padding: 2px; cursor: pointer; }
+.dc-form fieldset { border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 12px 14px 6px; margin: 0px 0px 14px; min-width: 0px; }
+.dc-form legend { font-weight: 700; font-size: 15px; padding: 0px 6px; }
+.dc-form .vht-field { margin-bottom: 12px; }
+.dc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.dce-msg { background: rgb(49, 51, 56); color: rgb(219, 222, 225); border-radius: 10px; padding: 14px 16px; font: 15px / 1.4 Inter, "gg sans", system-ui, sans-serif; overflow-wrap: anywhere; min-height: 60px; }
+.dce-msg-h { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+.dce-bot { font-weight: 600; color: rgb(255, 255, 255); }
+.dce-tag { background: rgb(88, 101, 242); color: rgb(255, 255, 255); border-radius: 4px; font-size: 10.5px; font-weight: 700; padding: 1px 5px; letter-spacing: 0.02em; }
+.dce-content { margin: 2px 0px 8px; white-space: normal; }
+.dce-card { background: rgb(43, 45, 49); border-width: 1px 1px 1px 4px; border-style: solid; border-color: rgb(30, 31, 34) rgb(30, 31, 34) rgb(30, 31, 34) rgb(78, 80, 88); border-image: none; border-radius: 4px; max-width: 520px; padding: 8px 14px 14px 12px; display: block; }
+.dce-card-b { display: flex; gap: 14px; align-items: flex-start; }
+.dce-card-m { min-width: 0px; flex: 1 1 0%; }
+.dce-author { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: rgb(255, 255, 255); margin-top: 8px; }
+.dce-icon { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.dce-title { font-size: 16px; font-weight: 700; color: rgb(255, 255, 255); margin-top: 8px; }
+.dce-link { color: rgb(0, 168, 252); text-decoration: none; }
+.dce-link:hover { text-decoration: underline; }
+.dce-desc { font-size: 14px; margin-top: 8px; color: rgb(219, 222, 225); }
+.dce-fields { display: grid; grid-template-columns: repeat(12, minmax(0px, 1fr)); gap: 8px; margin-top: 8px; }
+.dce-f { grid-column: 1 / 13; min-width: 0px; }
+.dce-inline { grid-column: span 4; }
+@media (max-width: 560px){.dce-inline { grid-column: span 6; }}
+.dce-fn { font-size: 14px; font-weight: 700; color: rgb(255, 255, 255); }
+.dce-fv { font-size: 14px; color: rgb(219, 222, 225); }
+.dce-image { max-width: 100%; border-radius: 4px; margin-top: 14px; display: block; }
+.dce-thumb { width: 80px; height: 80px; border-radius: 4px; object-fit: cover; flex: 0 0 auto; }
+.dce-footer { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgb(148, 155, 164); margin-top: 10px; }
+.dce-ficon { width: 20px; height: 20px; border-radius: 50%; }
+.dce-code { background: rgb(30, 31, 34); border-radius: 4px; padding: 1px 4px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+.dce-empty { color: rgb(148, 155, 164); font-size: 14px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Discord Timestamp Generator</h1>
+<p class="lead">Datum und Uhrzeit wählen und die Discord-Codes für alle sieben Formate kopieren. Jedes Mitglied sieht die Zeit in seiner eigenen Zeitzone.</p>
+<div class="vht-grid dc-form" data-vh-dc-timestamp="" style="grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))">
+  <form class="vht-card" onsubmit="return false" aria-label="Zeitpunkt wählen">
+    <div class="vht-field"><label for="ts-dt">Datum und Uhrzeit</label><input id="ts-dt" type="datetime-local" step="60" autocomplete="off"><small>Voreingestellt ist der jetzige Zeitpunkt.</small></div>
+    <div class="vht-field"><label for="ts-zone">Zeitzone</label><select id="ts-zone"></select><small>Die Uhrzeit oben gilt in dieser Zeitzone. Voreingestellt ist die Zeitzone deines Browsers.</small></div>
+    <div class="vht-actions" style="margin-top:0"><button type="button" class="vhp-btn vhp-btn--ghost vht-btn" id="ts-now">Jetzt</button></div>
+    <p class="dc-msg-line" id="ts-msg" role="status" aria-live="polite" style="margin-top:12px"></p>
+    <span class="vht-l" style="font-weight:700;font-size:15px">Unix-Zeit (Sekunden)</span>
+    <div class="dc-unix" id="ts-unix" aria-live="polite">–</div>
+    <button type="button" class="vhp-btn vhp-btn--ghost vht-btn dc-copy" id="ts-unix-copy">Unix-Zeit kopieren</button>
+    <noscript><p class="vht-note">Der Generator braucht JavaScript, weil er die Zeit in deinem Browser berechnet.</p></noscript>
+  </form>
+  <div class="vht-card vht-out">
+    <span class="vhp-eyebrow">Codes zum Kopieren</span>
+    <div style="margin-top:6px">
+          <div class="dc-fmt" data-ts-row="t"><div class="dc-fmt-h"><strong>Kurze Uhrzeit</strong><code data-ts-code="">–</code></div><div class="dc-fmt-p" data-ts-prev="">Bitte Datum und Uhrzeit eingeben.</div><button type="button" class="vhp-btn vhp-btn--primary vht-btn dc-copy" data-ts-copy="" aria-label="Kopieren: Format t">Kopieren</button></div>
+          <div class="dc-fmt" data-ts-row="T"><div class="dc-fmt-h"><strong>Lange Uhrzeit</strong><code data-ts-code="">–</code></div><div class="dc-fmt-p" data-ts-prev="">Bitte Datum und Uhrzeit eingeben.</div><button type="button" class="vhp-btn vhp-btn--primary vht-btn dc-copy" data-ts-copy="" aria-label="Kopieren: Format T">Kopieren</button></div>
+          <div class="dc-fmt" data-ts-row="d"><div class="dc-fmt-h"><strong>Kurzes Datum</strong><code data-ts-code="">–</code></div><div class="dc-fmt-p" data-ts-prev="">Bitte Datum und Uhrzeit eingeben.</div><button type="button" class="vhp-btn vhp-btn--primary vht-btn dc-copy" data-ts-copy="" aria-label="Kopieren: Format d">Kopieren</button></div>
+          <div class="dc-fmt" data-ts-row="D"><div class="dc-fmt-h"><strong>Langes Datum</strong><code data-ts-code="">–</code></div><div class="dc-fmt-p" data-ts-prev="">Bitte Datum und Uhrzeit eingeben.</div><button type="button" class="vhp-btn vhp-btn--primary vht-btn dc-copy" data-ts-copy="" aria-label="Kopieren: Format D">Kopieren</button></div>
+          <div class="dc-fmt" data-ts-row="f"><div class="dc-fmt-h"><strong>Datum und Uhrzeit</strong><code data-ts-code="">–</code></div><div class="dc-fmt-p" data-ts-prev="">Bitte Datum und Uhrzeit eingeben.</div><button type="button" class="vhp-btn vhp-btn--primary vht-btn dc-copy" data-ts-copy="" aria-label="Kopieren: Format f">Kopieren</button></div>
+          <div class="dc-fmt" data-ts-row="F"><div class="dc-fmt-h"><strong>Wochentag, Datum und Uhrzeit</strong><code data-ts-code="">–</code></div><div class="dc-fmt-p" data-ts-prev="">Bitte Datum und Uhrzeit eingeben.</div><button type="button" class="vhp-btn vhp-btn--primary vht-btn dc-copy" data-ts-copy="" aria-label="Kopieren: Format F">Kopieren</button></div>
+          <div class="dc-fmt" data-ts-row="R"><div class="dc-fmt-h"><strong>Relative Zeit</strong><code data-ts-code="">–</code></div><div class="dc-fmt-p" data-ts-prev="">Bitte Datum und Uhrzeit eingeben.</div><button type="button" class="vhp-btn vhp-btn--primary vht-btn dc-copy" data-ts-copy="" aria-label="Kopieren: Format R">Kopieren</button></div>
+        </div>
+    <p class="vht-note" id="ts-status" role="status" aria-live="polite" style="margin:10px 0 0;min-height:1.5em"></p>
+    <p class="vht-note" style="margin:6px 0 0">Die Vorschau zeigt die Zeit in der Zeitzone deines Browsers auf Deutsch. Alles wird in deinem Browser berechnet, nichts wird gesendet oder gespeichert.</p>
+  </div>
+</div>
+<footer>
+<p>Dieses Tool gibt es auch mit Anleitung und Beispielen auf <a href="https://ventrohosting.com/tools/discord-timestamp-generator">Discord Timestamp Generator</a> von <a href="https://ventrohosting.com/">VentroHosting</a>, dazu weitere <a href="https://ventrohosting.com/tools">kostenlose Tools</a>.</p>
+<p>Open Source (MIT) · <a href="https://github.com/ventrohosting/discord-timestamp-generator">Quellcode auf GitHub</a> · Läuft komplett im Browser, keine Daten werden gesendet.</p>
+</footer>
+</main>
+<script src="discord-tools.js"></script>
+</body>
+</html>
