@@ -28,6 +28,12 @@ footer{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20
 .vhp .vhp-btn--ghost { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.16); color: rgb(245, 247, 251); }
 .vhp .vhp-btn--ghost:hover { border-color: rgb(0, 217, 255); background: rgba(255, 255, 255, 0.1); color: rgb(245, 247, 251); }
 .vhp .vhp-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.vhp .vhp-btn--primary { background: linear-gradient(135deg, rgb(116, 234, 94), rgb(79, 209, 63)); color: rgb(6, 36, 10); box-shadow: rgba(116, 234, 94, 0.55) 0px 14px 40px -14px; font-weight: 700; }
+.vhp .vhp-btn--primary:hover { color: rgb(6, 36, 10); }
+.vhp .vhp-btn--ghost:hover { border-color: rgb(116, 234, 94); }
+@media (max-width: 600px){.vhp-hero .vhp-eyebrow { font-size: 11.5px; }}
+@media (max-width: 600px){.vhp-actions .vhp-btn { justify-content: center; min-height: 50px; padding: 12px 10px; font-size: 15px; text-align: center; gap: 6px; }}
+@media (max-width: 600px){.vhp-plan .vhp-btn { text-align: center; }}
 :root { --vx-bg: #0B0F17; --vx-bg-2: #0B0F17; --vx-surface: #121A27; --vx-surface-2: #151F2E; --vx-line: rgba(255, 255, 255, .10); --vx-line-strong: rgba(255, 255, 255, .18); --vx-text: #eaeefb; --vx-muted: #a9b3d0; --vx-faint: #7f8aac; --vx-teal: #00D9FF; --vx-teal-2: #5fe9ff; --vx-violet: #8054FF; --vx-violet-2: #a78bff; --vx-warn: #ffd34d; --vx-grad: linear-gradient(135deg, #00D9FF 0%, #8054FF 100%); --vx-radius: 16px; --vx-radius-sm: 10px; --vx-shadow: 0 18px 50px rgba(0, 0, 0, .45); --vx-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; --vx-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; --vx-header-h: 68px; --bg-body: var(--vx-bg); --bg-card: var(--vx-surface); --bg-card-hover: var(--vx-surface-2); --text-main: var(--vx-text); --text-muted: var(--vx-muted); --primary-color: var(--vx-teal); --primary-hover: var(--vx-teal-2); --secondary-color: var(--vx-violet); --border-color: var(--vx-line); }
 .vht-card { border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px; padding: 22px; background: rgba(255, 255, 255, 0.04); }
 .vht-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: start; }
